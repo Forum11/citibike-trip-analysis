@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a0e4dc92a6834fdcbf18",
+  "position": { "x": 20, "y": 140, "z": 1000, "height": 280, "width": 600, "tabOrder": 1003 },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "Day of Week" } },
+            "queryRef": "Trips.Day of Week",
+            "nativeQueryRef": "Day of Week",
+            "active": true
+          }]
+        },
+        "Series": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "member_casual" } },
+            "queryRef": "Trips.member_casual",
+            "nativeQueryRef": "member_casual"
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "Total Rides" } },
+            "queryRef": "Trips.Total Rides",
+            "nativeQueryRef": "Total Rides"
+          }]
+        }
+      }
+    }
+  },
+  "vcObjects": {
+    "title": [{
+      "properties": {
+        "text": { "expr": { "Literal": { "Value": "'Member vs Casual Rides by Day of Week'" } } }
+      }
+    }]
+  }
+}

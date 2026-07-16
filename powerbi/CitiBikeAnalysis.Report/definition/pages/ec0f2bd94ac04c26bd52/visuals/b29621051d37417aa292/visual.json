@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b29621051d37417aa292",
+  "position": { "x": 20, "y": 20, "z": 1000, "height": 620, "width": 600, "tabOrder": 1000 },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "start_station_name" } },
+            "queryRef": "Trips.start_station_name",
+            "nativeQueryRef": "start_station_name",
+            "active": true
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "Total Rides" } },
+            "queryRef": "Trips.Total Rides",
+            "nativeQueryRef": "Total Rides"
+          }]
+        }
+      }
+    }
+  },
+  "vcObjects": {
+    "title": [{
+      "properties": {
+        "text": { "expr": { "Literal": { "Value": "'Top Start Stations by Departures'" } } }
+      }
+    }]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f162391fa7ce458897f2",
+  "position": { "x": 640, "y": 20, "z": 1000, "height": 620, "width": 620, "tabOrder": 1001 },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "rideable_type" } },
+            "queryRef": "Trips.rideable_type",
+            "nativeQueryRef": "rideable_type",
+            "active": true
+          }]
+        },
+        "Series": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "member_casual" } },
+            "queryRef": "Trips.member_casual",
+            "nativeQueryRef": "member_casual"
+          }]
+        },
+        "Y": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "Total Rides" } },
+            "queryRef": "Trips.Total Rides",
+            "nativeQueryRef": "Total Rides"
+          }]
+        }
+      }
+    }
+  },
+  "vcObjects": {
+    "title": [{
+      "properties": {
+        "text": { "expr": { "Literal": { "Value": "'Bike Type by Rider Type'" } } }
+      }
+    }]
+  }
+}

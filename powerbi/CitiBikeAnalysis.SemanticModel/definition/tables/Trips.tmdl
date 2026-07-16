@@ -1,0 +1,160 @@
+table Trips
+	lineageTag: b19c0d1e-2f3a-4b4c-5d6e-8f9012345678
+
+	measure 'Total Rides' = COUNTROWS('Trips')
+		formatString: #,0
+		lineageTag: c2ad1e2f-3a4b-4c5d-6e7f-901234567890
+
+	measure 'Avg Trip Duration (min)' = AVERAGE('Trips'[Duration Minutes])
+		formatString: #,0.0
+		lineageTag: d3be2f3a-4b5c-4d6e-7f80-a12345678901
+
+	measure '% Member Rides' = DIVIDE(CALCULATE(COUNTROWS('Trips'), 'Trips'[member_casual] = "member"), COUNTROWS('Trips'))
+		formatString: 0.0%
+		lineageTag: e4cf3a4b-5c6d-4e7f-8091-234567890123
+
+	measure '% Casual Rides' = DIVIDE(CALCULATE(COUNTROWS('Trips'), 'Trips'[member_casual] = "casual"), COUNTROWS('Trips'))
+		formatString: 0.0%
+		lineageTag: f5d04b5c-6d7e-4f80-9102-345678901234
+
+	measure 'Electric Bike Rides' = CALCULATE(COUNTROWS('Trips'), 'Trips'[rideable_type] = "electric_bike")
+		formatString: #,0
+		lineageTag: 06e15c6d-7e8f-4091-a213-456789012345
+
+	column ride_id
+		dataType: string
+		isHidden
+		lineageTag: 17f26d7e-8f90-41a2-b324-567890123456
+		summarizeBy: none
+		sourceColumn: ride_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rideable_type
+		dataType: string
+		lineageTag: 28037e8f-90a1-42b3-c435-678901234567
+		summarizeBy: none
+		sourceColumn: rideable_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 39148f90-a1b2-43c4-d546-789012345678
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ended_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4a259012-b1c3-44d5-e657-890123456789
+		summarizeBy: none
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_station_name
+		dataType: string
+		lineageTag: 5b36a123-c2d4-45e6-f768-901234567890
+		summarizeBy: none
+		sourceColumn: start_station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_station_name
+		dataType: string
+		lineageTag: 6c47b234-d3e5-46f7-a879-012345678901
+		summarizeBy: none
+		sourceColumn: end_station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_lat
+		dataType: double
+		isHidden
+		lineageTag: 7d58c345-e4f6-4708-b98a-123456789012
+		summarizeBy: none
+		sourceColumn: start_lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_lng
+		dataType: double
+		isHidden
+		lineageTag: 8e69d456-f507-4819-ca9b-234567890123
+		summarizeBy: none
+		sourceColumn: start_lng
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_lat
+		dataType: double
+		isHidden
+		lineageTag: 9f7ae567-0618-492a-db0c-345678901234
+		summarizeBy: none
+		sourceColumn: end_lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_lng
+		dataType: double
+		isHidden
+		lineageTag: a08bf678-1729-4a3b-ec1d-456789012345
+		summarizeBy: none
+		sourceColumn: end_lng
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_casual
+		dataType: string
+		lineageTag: b19c0789-283a-4b4c-fd2e-567890123456
+		summarizeBy: none
+		sourceColumn: member_casual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration Minutes' =
+			DATEDIFF('Trips'[started_at], 'Trips'[ended_at], MINUTE)
+		formatString: #,0.0
+		lineageTag: c2ad189a-394b-4c5d-0e3f-678901234567
+		summarizeBy: average
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week' =
+			FORMAT('Trips'[started_at], "dddd")
+		lineageTag: d3be29ab-4a5c-4d6e-1f40-789012345678
+		summarizeBy: none
+		sortByColumn: 'Day of Week Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week Number' =
+			WEEKDAY('Trips'[started_at], 2)
+		formatString: 0
+		lineageTag: e4cf3abc-5b6d-4e7f-2041-890123456789
+		summarizeBy: none
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour of Day' =
+			HOUR('Trips'[started_at])
+		formatString: 0
+		lineageTag: f5d04bcd-6c7e-4f80-3152-901234567890
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Trips = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    public_trips = Source{[Schema="public",Item="trips"]}[Data]
+				in
+				    public_trips
+
+	annotation PBI_ResultType = Table

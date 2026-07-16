@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "bb34974a06b0478bbfad",
+  "position": { "x": 320, "y": 20, "z": 1000, "height": 100, "width": 280, "tabOrder": 1001 },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "Avg Trip Duration (min)" } },
+            "queryRef": "Trips.Avg Trip Duration (min)",
+            "nativeQueryRef": "Avg Trip Duration (min)"
+          }]
+        }
+      }
+    }
+  }
+}

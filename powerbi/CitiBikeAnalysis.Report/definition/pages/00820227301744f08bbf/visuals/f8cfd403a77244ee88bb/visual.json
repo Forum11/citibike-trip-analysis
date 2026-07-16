@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f8cfd403a77244ee88bb",
+  "position": { "x": 620, "y": 20, "z": 1000, "height": 100, "width": 280, "tabOrder": 1002 },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [{
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "Trips" } }, "Property": "% Member Rides" } },
+            "queryRef": "Trips.% Member Rides",
+            "nativeQueryRef": "% Member Rides"
+          }]
+        }
+      }
+    }
+  }
+}

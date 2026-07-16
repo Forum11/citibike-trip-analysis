@@ -13,6 +13,8 @@ public) — April 2026 monthly trip data, downloaded directly from
 - **Python (pandas)** — load and clean
 - **PostgreSQL** — storage and SQL analysis (`sql/business_questions.sql`)
 - **Matplotlib** — charts (`charts/`)
+- **Power BI** — interactive dashboard (`powerbi/`, PBIP project connected
+  live to Postgres — see `powerbi/README.md` to open)
 
 ## How to Run
 ```bash
